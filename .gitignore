@@ -1,0 +1,19 @@
+# Env
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+backend/.venv/
+
+# Node
+frontend/
+
+# macOS
+.DS_Store
+
+# PDFs
+*.pdf

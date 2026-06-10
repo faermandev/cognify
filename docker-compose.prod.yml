@@ -1,0 +1,26 @@
+services:
+  chromadb:
+    image: chromadb/chroma:0.5.23
+    container_name: cognify-chromadb
+    volumes:
+      - chroma-data:/chroma/chroma
+    environment:
+      - ALLOW_RESET=false
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    container_name: cognify-api
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+    environment:
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    depends_on:
+      - chromadb
+    restart: unless-stopped
+
+volumes:
+  chroma-data:
